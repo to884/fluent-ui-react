@@ -1,0 +1,211 @@
+/* Chart paint comes from the active FluentProvider's theme. */
+.chart-patterns {
+  color-scheme: light;
+  background: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: 1.5;
+  --chart-brand: var(--colorBrandForeground1);
+  --chart-axis: var(--colorNeutralStrokeAccessible);
+  --chart-success: var(--colorStatusSuccessForeground1);
+  --chart-brand-muted: var(--colorBrandBackground2);
+  --chart-ring-rest: var(--colorBrandBackground2);
+  --chart-stack-muted: var(--colorBrandStroke2);
+  --chart-secondary-mark: var(--colorNeutralForeground4);
+  --heat-1: var(--colorBrandBackground2);
+  --heat-2: var(--colorBrandStroke2);
+  --heat-3: var(--colorBrandForegroundInvertedHover);
+  --heat-4: var(--colorBrandForeground2);
+  --heat-ink-1: var(--colorNeutralForeground1);
+  --heat-ink-2: var(--colorNeutralForeground1);
+  --heat-ink-3: var(--colorNeutralForeground1);
+  --heat-ink-4: var(--colorNeutralForegroundInverted);
+}
+.chart-patterns[data-chart-theme="dark"] {
+  color-scheme: dark;
+  --chart-brand-muted: var(--colorBrandStroke2);
+  --chart-ring-rest: var(--colorNeutralBackground1Hover);
+  --chart-stack-muted: var(--colorBrandBackground2Hover);
+  --heat-1: var(--colorBrandBackground2);
+  --heat-2: var(--colorBrandBackground2Hover);
+  --heat-3: var(--colorBrandForegroundInvertedHover);
+  --heat-4: var(--colorBrandForeground2);
+}
+.chart-patterns[data-chart-theme="high-contrast"] {
+  color-scheme: dark;
+  /* Fluent neutral ramp 44 contrasts with white labels and the cyan segment. */
+  --chart-brand-muted: #707070;
+  --chart-ring-rest: var(--colorNeutralBackground1Hover);
+  --chart-stack-muted: var(--chart-brand-muted);
+  --chart-secondary-mark: var(--chart-ring-rest);
+  --heat-1: var(--colorNeutralBackground1);
+  --heat-2: var(--colorNeutralBackground1);
+  --heat-3: var(--colorNeutralBackground1);
+  --heat-4: var(--colorNeutralBackground1);
+  --heat-ink-1: var(--colorNeutralForeground1);
+  --heat-ink-2: var(--colorNeutralForeground1);
+  --heat-ink-3: var(--colorNeutralForeground1);
+  --heat-ink-4: var(--colorNeutralForeground1);
+}
+
+.chart-patterns .swatch.heat-1 { --swatch: var(--heat-1); }
+.chart-patterns .swatch.heat-2 { --swatch: var(--heat-2); }
+.chart-patterns .swatch.heat-3 { --swatch: var(--heat-3); }
+.chart-patterns .swatch.heat-4 { --swatch: var(--heat-4); }
+.chart-patterns .group { scroll-margin-block-start: 115px; }
+.chart-patterns .card .fui-Button[aria-pressed="true"] { color: var(--colorBrandForeground1); border-color: var(--colorBrandForeground1); background: var(--colorBrandBackground2); }
+@media (forced-colors: none) {
+  .chart-patterns[data-chart-theme="high-contrast"] .card .fui-Button[aria-pressed="true"] {
+    color: var(--colorNeutralForegroundOnBrand);
+    background: var(--colorBrandBackground);
+    border-color: var(--colorBrandBackground);
+  }
+}
+.chart-patterns .toolbar output { display: block; }
+
+/* Gallery layout and SVG marks. */
+.chart-patterns * { box-sizing: border-box; }
+.chart-patterns a { color: var(--colorBrandForeground1); text-underline-offset: .2em; }
+.chart-patterns a:hover { text-decoration-thickness: .12em; }
+.chart-patterns :focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 3px; }
+.chart-patterns h1, .chart-patterns h2, .chart-patterns h3, .chart-patterns p { margin: 0; }
+.chart-patterns h1, .chart-patterns h2, .chart-patterns h3 { line-height: 1.23; }
+.chart-patterns .wrap { max-inline-size: 1500px; margin-inline: auto; padding-inline: clamp(16px,4vw,56px); }
+.chart-patterns .visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chart-patterns .skip { position: absolute; inset-block-start: 8px; inset-inline-start: 12px; z-index: 10; background: var(--colorNeutralBackground1); padding: 8px 12px; }
+.chart-patterns .skip:not(:focus) { transform: translateY(-200%); }
+.chart-patterns .head { padding-block: clamp(32px,5vw,70px) clamp(24px,4vw,46px); background: var(--colorNeutralBackground1); border-block-end: 1px solid var(--colorNeutralStroke1); }
+.chart-patterns .head-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px 36px; align-items: end; }
+.chart-patterns h1 { font-size: clamp(30px,4.45vw,60px); font-weight: 650; letter-spacing: -.044em; text-wrap: balance; }
+.chart-patterns .head p { margin-block-start: 12px; color: var(--colorNeutralForeground2); max-inline-size: 56ch; }
+.chart-patterns .palette { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 0; padding: 0; list-style: none; color: var(--colorNeutralForeground2); }
+.chart-patterns .palette li, .chart-patterns .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chart-patterns .swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--colorNeutralStrokeAccessible); border-radius: 2px; background: var(--swatch,var(--chart-brand)); }
+.chart-patterns .swatch.neutral { --swatch: var(--colorNeutralBackground1); }
+.chart-patterns .swatch.brand-muted { --swatch: var(--chart-brand-muted); }
+.chart-patterns .swatch.success { --swatch: var(--chart-success); }
+.chart-patterns .toolbar { position: sticky; inset-block-start: 0; z-index: 3; background: var(--colorNeutralBackground1); border-block-end: 1px solid var(--colorNeutralStroke1); }
+.chart-patterns .toolbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-block: 12px; }
+.chart-patterns .toc { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.chart-patterns .toc a { color: var(--colorNeutralForeground1); text-decoration: none; padding: 7px 9px; border-radius: var(--borderRadiusMedium); }
+.chart-patterns .toc a:hover, .chart-patterns .toc a:focus-visible { background: var(--colorBrandBackground2); }
+.chart-patterns .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.chart-patterns .controls label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.chart-patterns .reduce-note { color: var(--colorNeutralForeground2); padding-block-end: 8px; }
+.chart-patterns main { padding-block: 32px 56px; }
+.chart-patterns .group + .group { margin-block-start: 40px; }
+.chart-patterns .section-head { display: flex; align-items: baseline; gap: 10px; border-block-end: 1px solid var(--colorNeutralStroke1); padding-block-end: 10px; margin-block-end: 14px; }
+.chart-patterns .range { font-family: var(--fontFamilyNumeric); font-variant-numeric: tabular-nums; color: var(--colorBrandForeground1); font-weight: 600; }
+.chart-patterns h2 { font-size: clamp(21px,2vw,27px); letter-spacing: -.02em; }
+.chart-patterns h3 { font-size: var(--fontSizeBase400); font-weight: 650; }
+.chart-patterns .gallery { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; align-items: start; }
+.chart-patterns .card { min-inline-size: 0; display: grid; gap: 10px; padding: 14px; border: 1px solid var(--colorNeutralStroke1); border-radius: var(--borderRadiusLarge); background: var(--colorNeutralBackground1); }
+.chart-patterns .card-head { min-block-size: 36px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chart-patterns .card-head h3 { display: flex; align-items: baseline; gap: 8px; }
+.chart-patterns .num { font: 600 var(--fontSizeBase200) var(--fontFamilyNumeric); color: var(--colorBrandForeground1); font-variant-numeric: tabular-nums; }
+.chart-patterns .card figcaption { color: var(--colorNeutralForeground2); font-size: var(--fontSizeBase200); }
+.chart-patterns figure { min-inline-size: 0; margin: 0; }
+.chart-patterns .plot { display: grid; align-items: center; min-height: 144px; }
+.chart-patterns .plot svg { display: block; width: 100%; height: auto; max-height: 158px; overflow: visible; }
+.chart-patterns .plot text { fill: var(--colorNeutralForeground2); font: 12px "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; font-variant-numeric: tabular-nums; }
+.chart-patterns .plot .strong { fill: var(--colorNeutralForeground1); font-weight: 650; }
+.chart-patterns .plot .metric-text { fill: var(--colorNeutralForeground1); font-size: 29px; font-weight: 650; }
+.chart-patterns .plot .unit { fill: var(--colorNeutralForeground2); font-size: 11px; }
+.chart-patterns .plot .gridline, .chart-patterns .plot .axis, .chart-patterns .plot .previous, .chart-patterns .plot .target { fill: none; vector-effect: non-scaling-stroke; }
+.chart-patterns .plot .gridline { stroke: var(--colorNeutralStroke1); stroke-width: 1; }
+.chart-patterns .plot .axis, .chart-patterns .plot .previous, .chart-patterns .plot .target { stroke: var(--chart-axis); stroke-width: 1.25; }
+.chart-patterns .plot .axis { pointer-events: none; }
+.chart-patterns .plot .track { fill: none; stroke: var(--chart-ring-rest); stroke-width: 13.5; }
+.chart-patterns .plot .previous, .chart-patterns .plot .target { stroke-dasharray: 4 3; }
+.chart-patterns .mark { fill: var(--chart-brand); }
+.chart-patterns .neutral-mark { fill: var(--chart-axis); }
+.chart-patterns .goal-unreached { fill: var(--chart-brand-muted); }
+.chart-patterns .stack-partner { fill: var(--chart-stack-muted); }
+.chart-patterns .stack-other, .chart-patterns .outlier { fill: var(--chart-secondary-mark); }
+.chart-patterns .plot .line, .chart-patterns .plot .arc { fill: none; stroke: var(--chart-brand); stroke-linecap: round; stroke-linejoin: round; }
+.chart-patterns .plot .line { stroke-width: 3; }
+.chart-patterns .plot .arc { stroke-width: 13.5; stroke-linecap: butt; }
+.chart-patterns .plot .neutral-line { stroke: var(--chart-axis); }
+.chart-patterns .plot .highlight-line { stroke: var(--chart-axis); stroke-width: 2; }
+.chart-patterns .plot .highlight-line.is-active { stroke: var(--chart-brand); stroke-width: 4; }
+.chart-patterns .plot .needle { transform-origin: 160px 116px; }
+.chart-patterns [data-motion="grow"] { transform-box: fill-box; transform-origin: center bottom; }
+.chart-patterns [data-motion="grow-x"] { transform-box: fill-box; transform-origin: left center; }
+.chart-patterns [data-motion="trace"] { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.chart-patterns .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin-block-start: 4px; font-size: var(--fontSizeBase200); color: var(--colorNeutralForeground2); }
+.chart-patterns .legend .outline { background: none; border: 1px dashed var(--chart-axis); }
+.chart-patterns .legend .ring-rest { --swatch: var(--chart-ring-rest); }
+.chart-patterns .legend .outlier-swatch, .chart-patterns .legend .stack-other { --swatch: var(--chart-secondary-mark); }
+.chart-patterns .legend .stack-partner { --swatch: var(--chart-stack-muted); }
+.chart-patterns .legend .dash2 { border: 0; height: 0; border-block-start: 2px dashed var(--chart-axis); border-radius: 0; }
+.chart-patterns .metric { display: grid; gap: 2px; margin-block: 8px; align-content: center; }
+.chart-patterns .metric .value { font-family: var(--fontFamilyNumeric); font-size: clamp(34px,3.7vw,52px); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.04; letter-spacing: -.04em; }
+.chart-patterns .counting-number { display: inline-grid; }
+.chart-patterns .counting-number::before, .chart-patterns .counting-number > span { grid-area: 1 / 1; }
+.chart-patterns .counting-number::before { content: attr(data-final-number); visibility: hidden; }
+.chart-patterns .metric .suffix { font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.chart-patterns .kpi-comparison { color: var(--colorNeutralForeground2); font-weight: 600; }
+.chart-patterns .delta-badge { width: fit-content; border-radius: var(--borderRadiusMedium); background: var(--colorStatusSuccessBackground1); color: var(--chart-success); font-weight: 650; padding: 5px 9px; margin-block-start: 6px; }
+.chart-patterns .kpi { min-block-size: 152px; display: grid; grid-template-columns: minmax(0,1fr) 30%; align-items: center; gap: 8px; }
+.chart-patterns .kpi svg { align-self: end; margin-block-end: 17px; }
+.chart-patterns .digits { display: flex; gap: 4px; align-items: baseline; flex-wrap: wrap; }
+.chart-patterns .drum { display: inline-block; overflow: hidden; block-size: 1.12em; min-inline-size: 1.2ch; text-align: center; box-shadow: inset 0 0 0 1px var(--colorNeutralStroke1); border-radius: var(--borderRadiusMedium); background: var(--colorNeutralBackground3); padding-inline: 7px; }
+.chart-patterns .drum-track { display: block; transform: translateY(var(--digit-offset)); }
+.chart-patterns .drum-track > span { display: block; block-size: 1.12em; line-height: 1.12; }
+.chart-patterns .rank { display: grid; gap: 9px; margin: 0; padding: 8px 0; list-style: none; }
+.chart-patterns .rank li { display: grid; grid-template-columns: 1.3em 3em 1fr 2.4em; gap: 5px; align-items: center; }
+.chart-patterns .rank [data-rank-place], .chart-patterns .rank [data-rank-value] { font-variant-numeric: tabular-nums; }
+.chart-patterns .rank [data-rank-value] { text-align: end; }
+.chart-patterns .rank-track { min-inline-size: 0; height: 12px; }
+.chart-patterns .rank-fill { display: block; height: 100%; background: var(--chart-brand); }
+.chart-patterns .state-line { color: var(--colorNeutralForeground2); font-size: var(--fontSizeBase200); }
+.chart-patterns .plot-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.chart-patterns .tooltip .callout-bg { fill: var(--colorNeutralBackground1); stroke: var(--chart-axis); vector-effect: non-scaling-stroke; }
+.chart-patterns .tooltip .callout-value { fill: var(--colorNeutralForeground1); font-weight: 600; }
+.chart-patterns .tooltip .point-hit { fill: transparent; cursor: pointer; }
+.chart-patterns .tooltip .point-active { fill: var(--chart-brand); stroke: var(--colorNeutralBackground1); stroke-width: 2; }
+.chart-patterns .heat { border-collapse: separate; border-spacing: 3px; inline-size: 100%; text-align: center; font-size: var(--fontSizeBase200); font-variant-numeric: tabular-nums; }
+.chart-patterns .heat td { padding-block: 3px; border: 1px solid var(--colorNeutralStroke1); border-radius: 2px; }
+.chart-patterns .heat th { font-weight: 500; white-space: nowrap; }
+.chart-patterns .heat td[data-band="1"] { background: var(--heat-1); color: var(--heat-ink-1); }
+.chart-patterns .heat td[data-band="2"] { background: var(--heat-2); color: var(--heat-ink-2); }
+.chart-patterns .heat td[data-band="3"] { background: var(--heat-3); color: var(--heat-ink-3); }
+.chart-patterns .heat td[data-band="4"] { background: var(--heat-4); color: var(--heat-ink-4); }
+.chart-patterns .card details { border-block-start: 1px solid var(--colorNeutralStroke1); padding-block-start: 7px; }
+.chart-patterns summary { cursor: pointer; color: var(--colorBrandForeground1); font-weight: 600; }
+.chart-patterns details .data-table { margin-block-start: 7px; }
+.chart-patterns .table-scroll { max-inline-size: 100%; overflow-x: auto; }
+.chart-patterns .data-table { width: 100%; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
+.chart-patterns th, .chart-patterns td { text-align: start; }
+.chart-patterns .data-table th, .chart-patterns .data-table td { font-size: var(--fontSizeBase200); border-block-end: 1px solid var(--colorNeutralStroke1); padding: 4px 5px; }
+.chart-patterns .data-table th[scope="row"] { font-weight: 500; }
+.chart-patterns .heat th, .chart-patterns .heat td { text-align: center; }
+@media (max-width: 1220px) {
+  .chart-patterns .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .chart-patterns .plot svg { max-height: 176px; }
+  .chart-patterns .toolbar-inner { justify-content: start; }
+}
+@media (max-width: 690px) {
+  .chart-patterns .group { scroll-margin-block-start: 12px; }
+  .chart-patterns .head-inner { grid-template-columns: 1fr; }
+  .chart-patterns .toolbar { position: static; }
+  .chart-patterns .gallery { grid-template-columns: 1fr; }
+  .chart-patterns .plot svg { max-height: 164px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-patterns :is(.fui-Button, .fui-Select *) { transition: none; }
+}
+@media (forced-colors: active) {
+  .chart-patterns[data-chart-theme] { --chart-secondary-mark: GrayText; }
+  .chart-patterns .head, .chart-patterns .toolbar, .chart-patterns .card { background: Canvas; color: CanvasText; }
+  .chart-patterns .mark, .chart-patterns .neutral-mark, .chart-patterns .plot text, .chart-patterns .plot .point-active { fill: CanvasText; }
+  .chart-patterns .plot .axis, .chart-patterns .plot .gridline, .chart-patterns .plot .target, .chart-patterns .plot .previous, .chart-patterns .plot .line, .chart-patterns .plot .arc, .chart-patterns .tooltip .callout-bg { stroke: CanvasText; }
+  .chart-patterns .plot .track { stroke: GrayText; }
+  .chart-patterns .goal-unreached, .chart-patterns .stack-other, .chart-patterns .outlier { fill: GrayText; }
+  .chart-patterns .stack-partner { fill: Highlight; }
+  .chart-patterns .plot .highlight-line.is-active { stroke: Highlight; }
+  .chart-patterns .tooltip .callout-bg { fill: Canvas; }
+  .chart-patterns .rank-fill { background: CanvasText; forced-color-adjust: none; }
+  .chart-patterns .card .fui-Button[aria-pressed="true"] { border-color: Highlight; }
+}
