@@ -1,6 +1,6 @@
 ---
 name: fluent-ui-react
-description: Fluent UI React v9（@fluentui/react-components）で Web ページを新規作成・改修する。React で Fluent 2 のデザインを適用する依頼や、既存の Fluent UI React 画面にフォーム、一覧、ナビゲーションなどを追加する依頼で使う。
+description: Fluent UI React v9（@fluentui/react-components）で Web ページを新規作成・改修する。React で Fluent 2 のデザインを適用する依頼や、既存の Fluent UI React 画面にフォーム、一覧、ナビゲーション、グラフなどを追加する依頼で使う。
 ---
 
 # Fluent UI React で Web ページを作る
@@ -22,6 +22,8 @@ description: Fluent UI React v9（@fluentui/react-components）で Web ページ
 5. アイコンが操作を識別しやすくする場合は、カタログで意味と形を選び、`@fluentui/react-icons` の公開名を確認して個別に import する。アイコンだけのボタンには `aria-label` で操作名を付ける。隣に同じ意味のラベルがあるアイコンは装飾として扱う。[アイコンカタログ](https://fluenticons.co/)・[Fluent System Icons ソース](https://github.com/microsoft/fluentui-system-icons)
 
 検索欄と一覧を持つページの実装は [検索ページの例](references/search-page.md) を参照する。既存画面では必要な部分だけ取り入れる。
+
+グラフや KPI を作る場合は [グラフと KPI の実行できる16例](references/chart-patterns.md) を参照する。この作例には React 18 以降が必要になる。データの比較や変化を読み取る助けになる動きだけを選び、Fluent 2 のモーションと配色を優先する。
 
 ## 画面を確かめる
 
