@@ -1,0 +1,279 @@
+/* The enclosing FluentProvider supplies the Fluent UI Web theme tokens. */
+.fluent-drag-motion {
+  --radius: var(--borderRadiusLarge);
+  --radius-surface: var(--borderRadiusXLarge);
+  container-type: inline-size;
+  inline-size: 100%;
+  min-inline-size: 0;
+  line-height: 1.5;
+  padding-block: var(--spacingVerticalXXXL) var(--spacingVerticalXXL);
+}
+  :where(.fluent-drag-motion) * { box-sizing: border-box; }
+  :where(.fluent-drag-motion) [hidden] { display: none !important; }
+  :where(.fluent-drag-motion) .actions button, :where(.fluent-drag-motion) .actions select, :where(.fluent-drag-motion) [data-drag-stage] button, :where(.fluent-drag-motion) [data-drag-stage] input { font: inherit; }
+  :where(.fluent-drag-motion) .actions button, :where(.fluent-drag-motion) .actions select, :where(.fluent-drag-motion) [data-drag-stage] button {
+    min-height: 36px;
+    border: 1px solid var(--colorNeutralStrokeAccessible);
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    background: var(--colorNeutralBackground1);
+    color: inherit;
+  }
+  :where(.fluent-drag-motion) .actions button, :where(.fluent-drag-motion) [data-drag-stage] button { cursor: pointer; }
+  :where(.fluent-drag-motion) .actions button:not(:disabled):hover, :where(.fluent-drag-motion) .actions select:hover, :where(.fluent-drag-motion) [data-drag-stage] button:not(:disabled):hover { background: var(--colorNeutralBackground1Hover); }
+  :where(.fluent-drag-motion) .actions button:disabled, :where(.fluent-drag-motion) [data-drag-stage] button:disabled { opacity: .55; cursor: default; }
+  :where(.fluent-drag-motion) :focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px; }
+  :where(.fluent-drag-motion) .drag-frame { width: min(72rem, 100% - 48px); margin-inline: auto; }
+  :where(.fluent-drag-motion) .drag-detail { min-width: 0; }
+  :where(.fluent-drag-motion) .intro h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; }
+  :where(.fluent-drag-motion) h2, :where(.fluent-drag-motion) h3, :where(.fluent-drag-motion) p { margin: 0; }
+  :where(.fluent-drag-motion) .intro p { margin-top: 8px; color: var(--colorNeutralForeground2); }
+  :where(.fluent-drag-motion) .layout {
+    display: grid; grid-template-columns: 228px minmax(0, 1fr);
+    align-items: start; gap: 24px; margin-top: 24px;
+  }
+  :where(.fluent-drag-motion) .catalog, :where(.fluent-drag-motion) .player {
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke2);
+    border-radius: var(--radius-surface);
+    min-width: 0;
+  }
+  :where(.fluent-drag-motion) .catalog { padding: 10px; }
+  :where(.fluent-drag-motion) .catalog ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  :where(.fluent-drag-motion) .catalog .drag-nav-button {
+    width: 100%; justify-content: start; display: grid; grid-template-columns: 2em 1fr; align-items: center;
+    min-height: 36px; padding: 5px 8px; border-radius: var(--radius); text-align: start;
+    font-size: .875rem; color: var(--colorNeutralForeground1);
+  }
+  :where(.fluent-drag-motion) .catalog .drag-nav-button:hover { background: var(--colorNeutralBackground1Hover); }
+  :where(.fluent-drag-motion) .catalog [aria-current="true"], :where(.fluent-drag-motion) .phase [aria-pressed="true"] {
+    color: var(--colorBrandForeground2); background: var(--colorBrandBackground2);
+    font-weight: 600;
+  }
+  :where(.fluent-drag-motion) .catalog [aria-current="true"] {
+    box-shadow: inset 3px 0 0 var(--colorBrandStroke1);
+  }
+  :where(.fluent-drag-motion) .catalog span, :where(.fluent-drag-motion) .drag-position { font-variant-numeric: tabular-nums; }
+  :where(.fluent-drag-motion) .mobile-picker { display: none; }
+  :where(.fluent-drag-motion) .player { padding: clamp(12px, 2.4vw, 24px); scroll-margin-block: 12px; }
+  :where(.fluent-drag-motion) .player-head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; justify-content: space-between; }
+  :where(.fluent-drag-motion) .drag-position { color: var(--colorBrandForeground2); font-size: .875rem; font-weight: 600; }
+  :where(.fluent-drag-motion) .drag-example-title { margin-top: 3px; font-size: clamp(1.3rem, 3vw, 1.65rem); }
+  :where(.fluent-drag-motion) .drag-description { margin-top: 8px; color: var(--colorNeutralForeground2); }
+  :where(.fluent-drag-motion) .transport, :where(.fluent-drag-motion) .phase, :where(.fluent-drag-motion) .actions, :where(.fluent-drag-motion) .pager {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  :where(.fluent-drag-motion) .transport label { display: inline-flex; align-items: center; min-height: 36px; gap: 5px; padding-inline: 2px; }
+  :where(.fluent-drag-motion) [data-drag-stage] input[type="checkbox"] { inline-size: 17px; block-size: 17px; accent-color: var(--colorBrandBackground); }
+  :where(.fluent-drag-motion) .phase { margin-block: 16px 8px; gap: 6px; font-size: .875rem; }
+  :where(.fluent-drag-motion) .phase button { border-color: transparent; }
+  :where(.fluent-drag-motion) .phase button[aria-pressed="true"] { border-color: var(--colorBrandStroke1); }
+  :where(.fluent-drag-motion) [data-drag-stage] {
+    position: relative; isolation: isolate;
+    min-height: 300px; padding: clamp(12px, 2.5vw, 28px);
+    border: 1px solid var(--colorNeutralStroke2); border-radius: var(--radius-surface);
+    background: var(--colorNeutralBackground3); display: grid; align-content: center;
+  }
+  :where(.fluent-drag-motion) .scene { width: 100%; max-width: 600px; margin-inline: auto; min-width: 0; }
+  :where(.fluent-drag-motion) .scene.narrow { max-width: 425px; }
+  :where(.fluent-drag-motion) .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  :where(.fluent-drag-motion) .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+  :where(.fluent-drag-motion) .panel, :where(.fluent-drag-motion) .target {
+    min-width: 0; padding: 10px; border: 1px solid var(--colorNeutralStroke2);
+    border-radius: var(--radius); background: var(--colorNeutralBackground1);
+  }
+  :where(.fluent-drag-motion) .lane { min-height: 140px; background: var(--colorNeutralBackground4); }
+  :where(.fluent-drag-motion) .label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 8px; }
+  :where(.fluent-drag-motion) .stack, :where(.fluent-drag-motion) [data-seat] { display: grid; gap: 8px; min-width: 0; }
+  :where(.fluent-drag-motion) [data-seat]:empty::after { content: attr(data-empty); color: var(--colorNeutralForeground2); font-size: .82rem; }
+  :where(.fluent-drag-motion) .item {
+    min-width: 0; min-height: 46px; display: flex; gap: 8px; align-items: center;
+    overflow-wrap: anywhere; border: 1px solid var(--colorNeutralStroke2);
+    border-radius: var(--radius); padding: 8px 10px;
+    background: var(--colorNeutralBackground1); box-shadow: var(--shadow4);
+  }
+  :where(.fluent-drag-motion) .item .text { min-width: 0; }
+  :where(.fluent-drag-motion) .item strong, :where(.fluent-drag-motion) .item small { display: block; }
+  :where(.fluent-drag-motion) .item small { color: var(--colorNeutralForeground2); }
+  :where(.fluent-drag-motion) .icon { display: inline-grid; place-items: center; flex: 0 0 16px; width: 16px; height: 18px; }
+  :where(.fluent-drag-motion) .icon svg { width: 16px; height: 16px; }
+  :where(.fluent-drag-motion) [data-grab] { cursor: grab; touch-action: none; user-select: none; }
+  :where(.fluent-drag-motion) [data-grab][data-held] { cursor: grabbing; }
+  :where(.fluent-drag-motion) [data-held] { border-style: dashed; box-shadow: none; background: var(--colorNeutralBackground4); }
+  :where(.fluent-drag-motion) [data-held] > * { opacity: .42; }
+  :where(.fluent-drag-motion) .lane:has([data-held][data-placeholder]) {
+    border-style: dashed; outline: none;
+  }
+  :where(.fluent-drag-motion) [data-held][data-placeholder] {
+    height: var(--placeholder-height);
+    background: transparent; border: 1px solid transparent;
+  }
+  :where(.fluent-drag-motion) [data-held][data-placeholder] > * { display: none; }
+  :where(.fluent-drag-motion) [data-held][data-placeholder]::after { content: "元の位置"; font-size: .875rem; color: inherit; }
+  :where(.fluent-drag-motion) [data-over], :where(.fluent-drag-motion) .is-selected, :where(.fluent-drag-motion) .lifted, :where(.fluent-drag-motion) .lane:has([data-held][data-placeholder]) {
+    color: var(--colorBrandForeground2); background: var(--colorBrandBackground2);
+    border-color: var(--colorBrandStroke1);
+  }
+  :where(.fluent-drag-motion) .lifted { box-shadow: var(--shadow8); }
+  :where(.fluent-drag-motion) .drop-box { border-style: dashed; min-height: 96px; }
+  :where(.fluent-drag-motion) .invalid { border-style: dashed; color: var(--colorNeutralForeground2); min-height: 96px; }
+  :where(.fluent-drag-motion) .invalid[data-over], :where(.fluent-drag-motion) .danger[data-over] {
+    background: var(--colorStatusDangerBackground1); color: var(--colorStatusDangerForeground1);
+    border-color: var(--colorStatusDangerBorder1);
+  }
+  :where(.fluent-drag-motion) .drop-note {
+    display: block; min-height: 1.4em; font-size: .83rem; margin-top: 7px;
+    color: var(--colorNeutralForeground2); overflow-wrap: anywhere;
+  }
+  :where(.fluent-drag-motion) .target[data-over],
+  :where(.fluent-drag-motion) .app-slot[data-over],
+  :where(.fluent-drag-motion) .is-selected,
+  :where(.fluent-drag-motion) .lifted {
+    outline: 2px solid var(--colorBrandStroke1);
+    outline-offset: -2px;
+  }
+  :where(.fluent-drag-motion) [data-over] > .drop-note, :where(.fluent-drag-motion) [data-over] > .label { color: inherit; }
+  :where(.fluent-drag-motion) .reorder-list.panel {
+    --row-gap: 24px;
+    position: relative; display: grid; gap: var(--row-gap); padding-block: var(--row-gap);
+  }
+  :where(.fluent-drag-motion) .reorder-row { position: relative; min-width: 0; }
+  :where(.fluent-drag-motion) .insert {
+    position: absolute; inset: auto 0 100%; height: var(--row-gap);
+    display: flex; align-items: center; color: var(--colorBrandForeground2);
+    font-size: .72rem; background: transparent;
+  }
+  :where(.fluent-drag-motion) .reorder-list > .insert { inset: auto 8px 0; }
+  :where(.fluent-drag-motion) .insert[data-over] { gap: 6px; }
+  :where(.fluent-drag-motion) .insert[data-over]::before { content: ""; height: 2px; flex: 1; background: var(--colorBrandStroke1); }
+  :where(.fluent-drag-motion) .insert[data-over]::after { content: "挿入位置"; }
+  :where(.fluent-drag-motion) .snap-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+    border: 1px solid var(--colorNeutralStrokeAccessible); background: var(--colorNeutralStrokeAccessible);
+    border-radius: var(--radius); padding: 1px;
+  }
+  :where(.fluent-drag-motion) .cell { min-height: 62px; display: grid; align-content: center; padding: 5px; border-color: transparent; border-radius: 0; }
+  :where(.fluent-drag-motion) .cell[data-over] { border-color: var(--colorBrandStroke1); }
+  :where(.fluent-drag-motion) [data-grid-card] { padding-inline: 5px; justify-content: center; }
+  :where(.fluent-drag-motion) [data-grid-card] .icon { display: none; }
+  :where(.fluent-drag-motion) .file-demo { display: grid; gap: 10px; }
+  :where(.fluent-drag-motion) .file-demo [data-grab] { width: min(100%, 230px); }
+  :where(.fluent-drag-motion) .file-drop {
+    display: grid; justify-items: center; align-content: center; gap: 5px;
+    min-height: 136px; text-align: center; border-color: var(--colorNeutralStrokeAccessible);
+  }
+  :where(.fluent-drag-motion) .file-drop > .label { margin: 0; }
+  :where(.fluent-drag-motion) .file-drop[data-over] { border-color: var(--colorBrandStroke1); }
+  :where(.fluent-drag-motion) .file-drop button { font-size: .875rem; }
+  :where(.fluent-drag-motion) .scroll-box {
+    max-height: 178px; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-gutter: stable; background: var(--colorNeutralBackground1);
+    scrollbar-color: var(--colorNeutralStrokeAccessible) var(--colorNeutralBackground1);
+    border-radius: var(--radius); border: 1px solid var(--colorNeutralStrokeAccessible);
+    padding: 8px;
+  }
+  :where(.fluent-drag-motion) .scroll-row { display: block; padding: 9px 10px; border-bottom: 1px solid var(--colorNeutralStroke2); }
+  :where(.fluent-drag-motion) .scroll-row:last-child { border: 0; }
+  :where(.fluent-drag-motion) .scroll-row[data-over] { outline: 1px solid var(--colorBrandStroke1); outline-offset: -1px; }
+  :where(.fluent-drag-motion) .scroll-source { margin-bottom: 8px; }
+  :where(.fluent-drag-motion) .resize-bed, :where(.fluent-drag-motion) .marquee {
+    position: relative; height: 194px; border: 1px dashed var(--colorNeutralStrokeAccessible);
+    border-radius: var(--radius); padding: 10px;
+  }
+  :where(.fluent-drag-motion) .resizable {
+    position: relative; width: 56%; max-width: 100%; height: 104px;
+    align-content: start; box-shadow: var(--shadow4);
+  }
+  :where(.fluent-drag-motion) .resize-handle {
+    position: absolute; inset: auto 0 0 auto; width: 34px; height: 34px;
+    color: var(--colorNeutralStrokeAccessible); cursor: nwse-resize;
+  }
+  :where(.fluent-drag-motion) .resize-handle::before,
+  :where(.fluent-drag-motion) .resize-handle::after {
+    content: ""; position: absolute; right: 2px; bottom: 9px; width: 14px;
+    border-top: 1px solid currentColor; transform: rotate(-45deg); pointer-events: none;
+  }
+  :where(.fluent-drag-motion) .resize-handle::after { bottom: 6px; width: 8px; }
+  :where(.fluent-drag-motion) .marquee { display: grid; place-content: center; touch-action: none; user-select: none; }
+  :where(.fluent-drag-motion) .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  :where(.fluent-drag-motion) .tile { position: relative; min-height: 48px; display: grid; place-items: center; text-align: center; padding: 5px; }
+  :where(.fluent-drag-motion) .tile > .icon { visibility: hidden; position: absolute; inset: 2px auto auto 4px; }
+  :where(.fluent-drag-motion) .tile > .icon, :where(.fluent-drag-motion) .tile > .icon svg { width: 13px; height: 13px; }
+  :where(.fluent-drag-motion) .tile.is-selected > .icon { visibility: visible; }
+  :where(.fluent-drag-motion) .selection-box {
+    position: absolute; pointer-events: none; border: 1px dashed var(--colorBrandStroke1);
+    background: color-mix(in srgb, var(--colorBrandBackground2) 45%, transparent);
+  }
+  :where(.fluent-drag-motion) .momentum { height: 182px; cursor: grab; touch-action: none; user-select: none; }
+  :where(.fluent-drag-motion) .photo .item { min-height: 86px; }
+  :where(.fluent-drag-motion) .check-item:has(input:checked) { border-color: var(--colorBrandStroke1); }
+  :where(.fluent-drag-motion) .check-item:not(:has(input:checked)) { cursor: default; }
+  :where(.fluent-drag-motion) .member-checkbox {
+    position: relative; display: grid; place-items: center; flex: 0 0 17px;
+  }
+  :where(.fluent-drag-motion) .member-checkbox input {
+    appearance: none; margin: 0;
+    border: 1px solid var(--colorNeutralStrokeAccessible);
+    border-radius: var(--borderRadiusSmall); background: var(--colorNeutralBackground1);
+  }
+  :where(.fluent-drag-motion) .member-checkbox input:checked {
+    background: var(--colorBrandBackground); border-color: var(--colorBrandBackground);
+  }
+  :where(.fluent-drag-motion) .member-checkbox .icon {
+    visibility: hidden; position: absolute; pointer-events: none; color: var(--colorNeutralForegroundOnBrand);
+  }
+  :where(.fluent-drag-motion) .member-checkbox .icon, :where(.fluent-drag-motion) .member-checkbox .icon svg { width: 13px; height: 13px; }
+  :where(.fluent-drag-motion) .member-checkbox input:checked + .icon { visibility: visible; }
+  :where(.fluent-drag-motion) .app-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 112px));
+    justify-content: center; gap: 20px; padding: 12px;
+  }
+  :where(.fluent-drag-motion) .app-slot { min-width: 0; min-height: 105px; border: 1px solid transparent; border-radius: var(--radius); }
+  :where(.fluent-drag-motion) .app-tile {
+    display: grid; justify-items: center; align-content: center; text-align: center;
+    min-height: 100px; gap: 8px; color: var(--colorNeutralForeground1); font-size: .875rem;
+  }
+  :where(.fluent-drag-motion) .app-icon {
+    display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-surface);
+    border: 1px solid var(--colorNeutralStroke2); background: var(--colorNeutralBackground1); box-shadow: var(--shadow4);
+  }
+  :where(.fluent-drag-motion) .app-icon .icon, :where(.fluent-drag-motion) .app-icon .icon svg { width: 22px; height: 22px; }
+  :where(.fluent-drag-motion) .folder-icons {
+    grid-template-columns: repeat(2, 1fr); gap: 3px; padding: 6px;
+    color: var(--colorBrandForeground2); background: var(--colorBrandBackground2); border-color: var(--colorBrandStroke1);
+  }
+  :where(.fluent-drag-motion) .folder-icons .icon, :where(.fluent-drag-motion) .folder-icons .icon svg { width: 15px; height: 15px; }
+  :where(.fluent-drag-motion) .ghost { pointer-events: none; position: absolute; z-index: 2; top: 0; left: 0; }
+  :where(.fluent-drag-motion) .ghost > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  :where(.fluent-drag-motion) .ghost .item, :where(.fluent-drag-motion) .ghost .app-icon { box-shadow: var(--shadow8); }
+  :where(.fluent-drag-motion) .actions { margin-top: 12px; }
+  :where(.fluent-drag-motion) .actions button, :where(.fluent-drag-motion) .actions select { font-size: .875rem; }
+  :where(.fluent-drag-motion) .actions label { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: .875rem; }
+  :where(.fluent-drag-motion) .drag-status {
+    margin-top: 12px; padding: 8px 10px; border-radius: var(--radius);
+    color: var(--colorBrandForeground2); background: var(--colorBrandBackground2);
+    font-size: .875rem; overflow-wrap: anywhere;
+  }
+  :where(.fluent-drag-motion) .pager { justify-content: space-between; margin-top: 16px; }
+  @container (max-width: 740px) {
+    :where(.fluent-drag-motion) .drag-frame { width: calc(100% - 28px); }
+    :where(.fluent-drag-motion) .layout { display: block; margin-top: 16px; }
+    :where(.fluent-drag-motion) .catalog { display: none; }
+    :where(.fluent-drag-motion) .mobile-picker { display: grid; gap: 3px; margin-bottom: 12px; font-size: .875rem; }
+    :where(.fluent-drag-motion) .mobile-picker select { width: 100%; min-width: 0; }
+    :where(.fluent-drag-motion) .pair, :where(.fluent-drag-motion) .columns { gap: 8px; }
+    :where(.fluent-drag-motion) .panel, :where(.fluent-drag-motion) .target { padding: 7px; }
+    :where(.fluent-drag-motion) .cell { padding: 2px; }
+  }
+  @media (forced-colors: active) {
+    :where(.fluent-drag-motion) .panel, :where(.fluent-drag-motion) .target, :where(.fluent-drag-motion) .player, :where(.fluent-drag-motion) .catalog, :where(.fluent-drag-motion) [data-drag-stage], :where(.fluent-drag-motion) .item, :where(.fluent-drag-motion) .app-icon { border-color: CanvasText; }
+    :where(.fluent-drag-motion) [data-over], :where(.fluent-drag-motion) .is-selected, :where(.fluent-drag-motion) .lifted, :where(.fluent-drag-motion) .selection-box { outline: 2px solid Highlight; outline-offset: -2px; }
+    :where(.fluent-drag-motion) .insert[data-over]::before { forced-color-adjust: none; background: Highlight; }
+    :where(.fluent-drag-motion) .member-checkbox input:checked {
+      forced-color-adjust: none; background: Highlight; border-color: Highlight;
+    }
+    :where(.fluent-drag-motion) .member-checkbox input:checked + .icon {
+      forced-color-adjust: none; color: HighlightText;
+    }
+    :where(.fluent-drag-motion) .catalog [aria-current="true"], :where(.fluent-drag-motion) .phase [aria-pressed="true"] { outline: 1px solid Highlight; outline-offset: -2px; }
+  }

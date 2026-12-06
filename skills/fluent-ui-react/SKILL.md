@@ -1,6 +1,6 @@
 ---
 name: fluent-ui-react
-description: Fluent UI React v9（@fluentui/react-components）で Web ページを新規作成・改修する。React で Fluent 2 のデザインを適用する依頼や、既存の Fluent UI React 画面にフォーム、一覧、ナビゲーション、グラフ、LP モーションなどを追加する依頼で使う。
+description: Fluent UI React v9（@fluentui/react-components）で Web ページを新規作成・改修する。React で Fluent 2 のデザインを適用する依頼や、既存の Fluent UI React 画面にフォーム、一覧、ナビゲーション、グラフ、LP モーション、ドラッグ操作などを追加する依頼で使う。
 ---
 
 # Fluent UI React で Web ページを作る
@@ -26,6 +26,8 @@ description: Fluent UI React v9（@fluentui/react-components）で Web ページ
 グラフや KPI を作る場合は [グラフと KPI の実行できる16例](references/chart-patterns.md) を参照する。この作例には React 18 以降が必要になる。データの比較や変化を読み取る助けになる動きだけを選び、Fluent 2 のモーションと配色を優先する。
 
 フェードアップ、読了バーなどの名前で指定された動きを画面や資料に入れる場合は [LP モーションの実行できる16例](references/lp-motion.md) を参照する。ギャラリー全体か、既存の `FluentProvider` に組み込める個別作例を使う。
+
+ドラッグ操作を作る場合は [ドラッグ操作の16作例](references/drag-motion.md) を参照する。既存の `FluentProvider` の下で例ごとに再生・操作でき、ドラッグを使わない操作とモーション低減にも対応する。
 
 ## 画面を確かめる
 
