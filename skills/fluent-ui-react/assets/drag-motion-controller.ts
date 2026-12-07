@@ -758,9 +758,10 @@ export function mountDragMotion(
       clearGesture(gesture);
     } else {
       const valid = target && example.effect !== "return";
-      const returnGhost = settle && !motionOff() && !valid;
+      const commitsDrop = valid || example.effect === "lift";
+      const returnGhost = settle && !motionOff() && !commitsDrop;
       clearGesture(gesture, false, returnGhost);
-      if (valid || example.effect === "lift") {
+      if (commitsDrop) {
         message = commit(example, source, target, {settle, offset:gesture.offset, members:gesture.members});
         if (settle && ["move", "snap", "insert", "autoscroll"].includes(example.effect)) {
           land(source, gesture.offset);
